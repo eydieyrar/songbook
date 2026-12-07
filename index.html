@@ -80,7 +80,12 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .tmr .tt{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;background:var(--field);border-radius:8px;padding:6px 2px;font-size:13px}.tmr .tt.no{color:var(--mu);font-weight:500}
 .tmr .nud{display:flex;gap:5px}.ib{border:0;background:var(--field);border-radius:999px;min-width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:12.5px;font-weight:600}.ib svg{fill:currentColor}.ib.pri{background:var(--ac);color:#fff}
 @media (max-width:700px){.spill{left:14px;transform:none;max-width:calc(100% - 150px);font-size:12px;gap:8px;padding:6px 6px 6px 12px}.spill .t{display:none}}
-.pl{display:none}.pl .plsl{width:100%;accent-color:#fff;height:4px;margin:0;display:block}
+.pl{display:none}.pl .plsl{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;display:block;background:transparent;--p:0%;outline:none}
+.pl .plsl::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#fff var(--p),rgba(255,255,255,.3) var(--p))}
+.pl .plsl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-6px;border:0;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pl .plsl::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.pl .plsl::-moz-range-progress{height:4px;border-radius:2px;background:#fff}
+.pl .plsl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pl .plsl:disabled::-webkit-slider-thumb{opacity:.55}
 .pl .plt{display:flex;justify-content:space-between;font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:4px}
 .pl .plbtn{display:flex;margin:8px auto 0;width:58px;height:58px;border-radius:50%;background:#fff;border:0;align-items:center;justify-content:center;padding:0}.plbtn svg{width:24px;height:24px;fill:#000}
 .ksheet .tmcirc{position:absolute;left:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--field);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0}.ksheet .tmcirc.on{background:var(--ac);color:#fff}
@@ -237,6 +242,7 @@ input.bad{color:#ff3b30}
   .body{max-width:720px;margin:0 auto;left:0;right:0}
 }
 @container lay (min-width:600px){
+  .spill{left:50%;bottom:auto;top:calc(var(--sat) + 64px);transform:translateX(-50%)}
   .ly{padding-top:calc(var(--sat) + 120px);padding-left:56px;padding-right:56px}
   .al{margin-bottom:20px}
   .al .jp{font-size:calc(40px*var(--k,1))}.al .ro{font-size:calc(16px*var(--k,1))}.al .en{font-size:calc(19px*var(--k,1))}
@@ -328,9 +334,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.9';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.10';
 var CHANGES = [
-  { v: '1.20.9', d: '8 Dec 2026', t: 'Player and Timing mode in the reader', s: 'A slider and play button under the cover, Timing mode inside the reader, and a tidier key sheet.', n: ['iPad landscape: the key panel under the cover is gone; the note button opens the Key, range and BPM sheet, now narrower and centred', 'A slider and play/pause button sit together at the bottom of the left column, on the same bottom edge as the note and eye buttons. They need Spotify connected, and jumping or playing needs Premium; play starts this song when nothing is playing', 'The Following Spotify pill sits above the cover, centred on it', 'Timing mode (iPad): the circle with lines and a clock at the lower left of the key sheet starts it. A centred card at the bottom has the four triangle buttons (10 and 100 ms), Clear, Stamp and Done; Stamp fills the next line, or the line you tapped; the line you just stamped stays in focus as the current line, with the next line below it in a faint shade; the current line has a stronger shade', 'Edit song, Timing tab: the controls stay pinned while the lyrics scroll, and the list moves after each stamp (Space bar stamps on a keyboard)'] },
+  { v: '1.20.10', d: '8 Dec 2026', t: 'Player and Timing mode in the reader', s: 'A slider and play button under the cover, Timing mode inside the reader, and a tidier key sheet.', n: ['iPad landscape: the key panel under the cover is gone; the note button opens the Key, range and BPM sheet, now narrower and centred', 'A slider and play/pause button sit together at the bottom of the left column, on the same bottom edge as the note and eye buttons. They need Spotify connected, and jumping or playing needs Premium; play starts this song when nothing is playing', 'The Following Spotify pill sits above the cover, centred on it', 'Timing mode (iPad): the circle with lines and a clock at the lower left of the key sheet starts it. A centred card at the bottom has the four triangle buttons (10 and 100 ms), Clear, Stamp and Done; Stamp fills the next line, or the line you tapped; the line you just stamped stays in focus as the current line, with the next line below it in a faint shade; the current line has a stronger shade', 'The slider has a round knob and a filled bar; in iPad portrait the Following Spotify pill sits just under the title bar', 'Edit song, Timing tab: the controls stay pinned while the lyrics scroll, and the list moves after each stamp (Space bar stamps on a keyboard)'] },
   { v: '1.19.0', d: '7 Dec 2026', t: 'Follow Spotify on the iPhone', s: 'The iPhone can now follow the song playing in Spotify, using the line times you stamped on the iPad.', n: ['The Spotify sync page is now in Settings on the iPhone too', 'The reader shows the follow pill, and tapping a timed line can jump Spotify (Premium)', 'The Timing tab stays iPad only: line times are made on the iPad and arrive through sync'] },
   { v: '1.18.0', d: '7 Dec 2026', t: 'Follow Spotify, timed lyrics', s: 'On the iPad the lyrics can follow the song playing in Spotify, with a start time for every line that you can stamp, nudge or snap to the beat.', n: ['New Spotify sync page in Settings (iPad): paste your Client ID, connect, choose whether tapping a line jumps Spotify, and set a global offset', 'The reader follows the song that is playing; if you rewind or fast-forward in Spotify the lyrics catch up', 'Tapping a timed line jumps Spotify to it (Spotify Premium); without Premium it just moves the lyrics and a Follow button brings them back', 'New Timing tab on the Edit song page (iPad): stamp the next line while listening, nudge lines 10 or 100 ms with the triangle buttons, or snap lines to the beat from the song BPM', 'Each line can now keep a start time, and it syncs with the song'] },
   { v: '1.17.0', d: '7 Dec 2026', t: 'Two covers on every song', s: 'Songs you add in the app can now keep both the single cover and the album cover, so the cover flips in the reader.', n: ['Adding a song with an album link and a single link now saves both covers', 'The edit page shows a Single cover and an Album cover, each with its own remove button', 'New button Get from the links reads both covers from the Spotify links on the page', 'Find covers can now be used for the single or for the album cover'] },
@@ -1801,6 +1807,7 @@ function spTick() {
       var dur = (on && spPos.dur) || 0, pa = document.getElementById('pla'), pz = document.getElementById('plb');
       sl.disabled = !(on && dur && spot.ctl);
       if (on && dur) { sl.max = dur; if (!spDrag) { sl.value = Math.min(now, dur); if (pa) pa.textContent = fmtM(now); } } else { sl.value = 0; if (pa) pa.textContent = '0:00'; }
+      sl.style.setProperty('--p', (sl.max > 0 ? Math.min(100, (+sl.value) / (+sl.max) * 100) : 0) + '%');
       if (pz) pz.textContent = dur ? fmtM(dur) : '\u2013';
     }
     if (pb) { var want = (on && spPos.playing) ? 'u' : 'p'; if (pb.getAttribute('data-i') !== want) { pb.setAttribute('data-i', want); pb.innerHTML = want === 'u' ? PAUSEI : PLAYI; } }
@@ -2173,7 +2180,7 @@ document.addEventListener('input', function (e) {
   if (t.id === 'q') { query = t.value; var pos = t.selectionStart; render(true); var q2 = document.getElementById('q'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (x) {} } return; }
   if (t.hasAttribute('data-u')) { db.ui[t.getAttribute('data-u')] = parseNote(t.value); save(); return; }
   var s = fs();
-  if (t.id === 'plsl') { spDrag = true; var pa2 = document.getElementById('pla'); if (pa2) pa2.textContent = fmtM(+t.value); return; }
+  if (t.id === 'plsl') { spDrag = true; var pa2 = document.getElementById('pla'); if (pa2) pa2.textContent = fmtM(+t.value); t.style.setProperty('--p', (t.max > 0 ? (+t.value) / (+t.max) * 100 : 0) + '%'); return; }
   if (t.hasAttribute('data-sb')) { sbText = t.value; return; }
   if (t.hasAttribute('data-sp')) { spot[t.getAttribute('data-sp')] = t.value.trim(); spSave(); return; }
   if (t.hasAttribute('data-tsel')) { tmSel[t.getAttribute('data-tsel')] = t.checked; return; }
