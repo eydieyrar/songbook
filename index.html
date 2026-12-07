@@ -295,8 +295,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.16.1';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.17.0';
 var CHANGES = [
+  { v: '1.17.0', d: '7 Dec 2026', t: 'Two covers on every song', s: 'Songs you add in the app can now keep both the single cover and the album cover, so the cover flips in the reader.', n: ['Adding a song with an album link and a single link now saves both covers', 'The edit page shows a Single cover and an Album cover, each with its own remove button', 'New button Get from the links reads both covers from the Spotify links on the page', 'Find covers can now be used for the single or for the album cover'] },
   { v: '1.16.1', d: '27 Nov 2026', t: 'Tap tempo removed', s: 'The Tap button is gone from the key sheet and the edit page.', n: ['The BPM row in the key and range sheet shows only the value, in the same place as before', 'The BPM box on the edit and new song page has no Tap button'] },
   { v: '1.16.0', d: '27 Nov 2026', t: 'Titles in Japanese and romaji', s: 'A song title is now only Japanese and romaji; there is no English title.', n: ['The English title field is gone. A title you had written in English moves into the romaji title', 'Artist names are kept in Japanese and romaji, family name first (Yonezu Kenshi)'] },
   { v: '1.15.0', d: '27 Nov 2026', t: 'Flip the cover', s: 'A song with both a single cover and an album cover flips between them when you tap the cover.', n: ['On the iPad in landscape, tap the cover in the reader to flip between the single artwork and the album artwork', 'Songs now keep a second cover (the album art) next to the single cover, and it syncs', 'A song with only one cover does not flip'] },
@@ -343,7 +344,7 @@ var db = null, status = '';
 var tab = 'songs', stacks = { songs: [{ p: 'list' }], add: [{ p: 'form' }] };
 var sbText = '', sbMsg = '';
 var linkStage = true, lk = { album: '', single: '', uta: '' }, lkMsg = '', lkBusy = false, lkData = null, lkTok = 0;
-var draft = null, sheetKind = 'discard', sheetArg = '', covers = [], coverMsg = '', menuOpen = null, vmenu = false, sheet = false, query = '', curLine = 0;
+var draft = null, sheetKind = 'discard', sheetArg = '', covers = [], coverMsg = '', coverFor = 'cover', menuOpen = null, vmenu = false, sheet = false, query = '', curLine = 0;
 var pushing = false, freshScroll = true, an = { v: 0, m: 0, s: 0 };
 var KS = [0.85, 1, 1.15, 1.3], KN = ['Small', 'Default', 'Large', 'Extra large'], KL = ['S', 'M', 'L', 'XL'];
 var app = document.getElementById('app');
@@ -1126,6 +1127,19 @@ function wordsP() {
   return h + '</div></div>';
 }
 function covImg(u) { return u ? '<img src="' + esc(covData[u] || u) + '" data-cu="' + esc(u) + '" alt="" onerror="this.remove()">' : ''; }
+function covU(u, s) { return '<i class="cov" style="background:' + grad(hue(s)) + '">' + covImg(u) + '\u6b4c</i>'; }
+function linkCovers(s) {
+  var a = (s.link || '').trim(), g = (s.singleLink || '').trim(), ok = /open\.spotify\.com\/(intl-[a-z]+\/)?track\//;
+  if (!(ok.test(a) || ok.test(g))) { coverMsg = 'Add a Spotify track link first: the album version, the single, or both.'; render(true); return; }
+  coverMsg = 'Reading the covers\u2026'; render(true);
+  function oe(u) { return fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(u.split('?')[0])).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  Promise.all([ok.test(g) ? oe(g) : null, ok.test(a) ? oe(a) : null]).then(function (r) {
+    var sg = (r[0] && r[0].thumbnail_url) || '', al = (r[1] && r[1].thumbnail_url) || '';
+    if (sg) { s.cover = sg; s.albumCover = (al && al !== sg) ? al : ''; } else if (al) { s.cover = al; s.albumCover = ''; }
+    touch(s); if (s !== draft) save();
+    coverMsg = s.albumCover ? 'Both covers read. The cover flips in the reader.' : 'One cover read. Add both links to get two.'; covEnsure(s.cover); if (s.albumCover) covEnsure(s.albumCover); render(true);
+  }).catch(function () { coverMsg = 'Could not read the links. Check them and your connection.'; render(true); });
+}
 function covH(s, big) {
   if (big && s.cover && s.albumCover && s.albumCover !== s.cover) {
     var gr = 'background:' + grad(hue(s));
@@ -1270,9 +1284,13 @@ function formP() {
     '<div class="fld"><label>Lowest and highest note of the original singer</label><div class="krow"><input data-n="lo" value="' + esc(noteName(s.lo)) + '" placeholder="E3" autocapitalize="characters" autocorrect="off"><input data-n="hi" value="' + esc(noteName(s.hi)) + '" placeholder="A4" autocapitalize="characters" autocorrect="off"></div></div>' +
     '<div class="fld"><label>BPM</label><div class="krow"><input data-n="bpm" inputmode="numeric" value="' + (s.bpm || '') + '" placeholder="92"></div></div>' +
     '<div class="fld"><label>My key, shifted from the original</label><div class="kt"><div class="kchg"><button data-act="kshift" data-k="-1" aria-label="Lower the key">\u2039</button><b>' + shiftText(s.kshift) + '</b><button data-act="kshift" data-k="1" aria-label="Raise the key">\u203a</button></div></div></div></div>';
-  h += '<div class="sec">Cover</div><div class="grp"><div class="row" style="cursor:default">' + covH(s) + '<div class="sp"><b>' + (s.cover ? 'Cover chosen' : 'No cover') + '</b><small>' + esc(coverMsg || 'Find covers uses the song link, title and artist') + '</small></div></div>' +
-    '<div class="btnrow"><button class="sbtn pri" data-act="covers">Find covers</button>' + (s.cover ? '<button class="xround" data-act="nocover" aria-label="Remove cover"><svg width="13" height="13" viewBox="0 0 10 10"><path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>' : '') + '</div>' +
-    (covers.length ? '<div class="covers">' + covers.map(function (c, i) { return '<div class="cv' + (s.cover === c.u ? ' sel' : '') + '" data-act="cover" data-i="' + i + '"><i><img src="' + esc(c.u) + '" alt=""></i>' + esc(c.l) + '</div>'; }).join('') + '</div>' : '') + '</div>';
+  function xcov(k) { return '<button class="xround" data-act="nocover" data-k="' + k + '" aria-label="Remove cover"><svg width="13" height="13" viewBox="0 0 10 10"><path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>'; }
+  h += '<div class="sec">Covers</div><div class="grp">' +
+    '<div class="row" style="cursor:default">' + covU(s.cover, s) + '<div class="sp"><b>Single cover</b><small>' + (s.cover ? 'Shown first' : 'None yet') + '</small></div>' + (s.cover ? xcov('cover') : '') + '</div>' +
+    '<div class="row" style="cursor:default">' + covU(s.albumCover, s) + '<div class="sp"><b>Album cover</b><small>' + (s.albumCover ? 'The back: tap the cover in the reader to flip it (iPad, landscape)' : 'None yet') + '</small></div>' + (s.albumCover ? xcov('albumCover') : '') + '</div>' +
+    '<div class="sheetnote">' + esc(coverMsg || 'Get from the links reads both covers from the Spotify links above. Find covers searches the catalogue.') + '</div>' +
+    '<div class="btnrow"><button class="sbtn pri" data-act="linkcovers">Get from the links</button><button class="sbtn" data-act="covers">Find covers</button></div>' +
+    (covers.length ? '<div class="seg solo" style="margin:10px 14px 0"><button data-act="covfor" data-k="cover" class="' + (coverFor === 'cover' ? 'on' : '') + '">Use as single</button><button data-act="covfor" data-k="albumCover" class="' + (coverFor === 'albumCover' ? 'on' : '') + '">Use as album</button></div><div class="covers">' + covers.map(function (c, i) { return '<div class="cv' + (s[coverFor] === c.u ? ' sel' : '') + '" data-act="cover" data-i="' + i + '"><i><img src="' + esc(c.u) + '" alt=""></i>' + esc(c.l) + '</div>'; }).join('') + '</div>' : '') + '</div>';
   h += '<div class="sec">Word lookup</div><div class="grp"><div class="row" style="cursor:default"><div class="sp"><b>Load all words</b><small id="wallMsg">' + esc(wallMsg || 'Reads every line with jpdb and saves the words and kanji on this device, so lookups work offline.') + '</small></div></div><div class="btnrow"><button class="sbtn pri" data-act="wall">Load all words</button></div></div>';
   h += '<div class="sec">Paste a UtaTime block</div><div class="grp"><div class="fld"><label>The three-language block (HTML from the global UtaTime page)</label><span class="fw ta"><textarea data-sb="1" placeholder="Paste the sbs-translation block here">' + esc(sbText) + '</textarea></span></div>' + (sbMsg ? '<div class="sheetnote">' + esc(sbMsg) + '</div>' : '') + '<div class="btnrow"><button class="sbtn pri" data-act="sbfill">Fill the three boxes</button></div></div>';
   h += '<div class="sec">Lyric sources</div>';
@@ -1536,7 +1554,7 @@ function findCovers(s) {
     });
   }).catch(function () { coverMsg = 'Could not reach the cover catalogue. Check your connection.'; render(true); });
 }
-function resetDraft() { draft = blank(); covers = []; coverMsg = ''; sheet = false; menuOpen = null; linkStage = true; lk = { album: '', single: '', uta: '' }; lkMsg = ''; lkBusy = false; lkData = null; lkTok++; }
+function resetDraft() { draft = blank(); covers = []; coverMsg = ''; coverFor = 'cover'; sheet = false; menuOpen = null; linkStage = true; lk = { album: '', single: '', uta: '' }; lkMsg = ''; lkBusy = false; lkData = null; lkTok++; }
 function linksP() {
   var XC = '<svg width="9" height="9" viewBox="0 0 10 10"><path d="M1.8 1.8 L8.2 8.2 M8.2 1.8 L1.8 8.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function fld(k, lab, ph) { return '<div class="fld"><label>' + lab + '</label><span class="fw' + (lk[k] ? ' has' : '') + '"><input data-lk="' + k + '" value="' + esc(lk[k]) + '" placeholder="' + ph + '" autocapitalize="none" autocorrect="off"><button class="xc" data-act="xclear" aria-label="Clear" tabindex="-1">' + XC + '</button></span></div>'; }
@@ -1557,6 +1575,7 @@ function lkFinish(pick) {
   if (!d) return;
   if (x.title) { if (/[\u3040-\u30ff\u3400-\u9fff]/.test(x.title)) d.title.jp = x.title; else d.title.ro = x.title; }
   if (x.cover) d.cover = x.cover;
+  if (x.albumCover && x.albumCover !== d.cover) d.albumCover = x.albumCover;
   if (x.link) d.link = x.link;
   d.singleLink = x.single || '';
   if (x.uta) d.src = { jp: x.uta, ro: x.uta, en: x.uta };
@@ -1576,7 +1595,7 @@ function lkGo() {
   Promise.all([oe(base), sg && sg !== base ? oe(sg) : null]).then(function (r) {
     if (tok !== lkTok) return;
     var b = r[0], g = r[1] || r[0], title = String(b.title || '').trim();
-    lkData = { title: title, cover: g.thumbnail_url || b.thumbnail_url || '', link: base, single: sg, uta: ut, picks: null };
+    lkData = { title: title, cover: g.thumbnail_url || b.thumbnail_url || '', albumCover: (a && sg && sg !== a) ? (b.thumbnail_url || '') : '', link: base, single: sg, uta: ut, picks: null };
     return fetch('https://itunes.apple.com/search?entity=song&limit=20&country=jp&term=' + encodeURIComponent(title)).then(function (r2) { return r2.json(); }).then(function (j) {
       if (tok !== lkTok) return;
       var want = lkData.title.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]/g, ''), by = {}, order = [], picks;
@@ -1600,7 +1619,7 @@ function lkGo() {
     }).catch(function () { if (tok === lkTok) lkFinish(null); });
   }).catch(function () { if (tok !== lkTok) return; lkBusy = false; lkMsg = 'Could not read the link. Check it and your connection.'; render(true); });
 }
-function draftDirty() { var s = draft; return !!(s && (s.title.jp || s.title.ro || s.title.ro || s.artist || s.artistRo || s.album || s.released || s.singleLink || s.link || s.kpc >= 0 || s.lo || s.hi || s.bpm || s.notes || s.cover || s.lines.length || s.paste.jp || s.paste.ro || s.paste.en)); }
+function draftDirty() { var s = draft; return !!(s && (s.title.jp || s.title.ro || s.title.ro || s.artist || s.artistRo || s.album || s.released || s.singleLink || s.link || s.kpc >= 0 || s.lo || s.hi || s.bpm || s.notes || s.cover || s.albumCover || s.lines.length || s.paste.jp || s.paste.ro || s.paste.en)); }
 function updateAlign() { var el = document.getElementById('align'), s = fs(); if (el && s) el.innerHTML = alignH(s); }
 
 /* ---------- events ---------- */
@@ -1737,8 +1756,10 @@ document.addEventListener('click', function (e) {
   if (act === 'lkskip') { if (lk.uta.trim() && draft) draft.src = { jp: lk.uta.trim(), ro: lk.uta.trim(), en: lk.uta.trim() }; linkStage = false; render(true); return; }
   if (act === 'lkpick') { lkFinish(i >= 0 && lkData && lkData.picks ? lkData.picks[i] : null); return; }
   if (act === 'covers') { if (s) findCovers(s); return; }
-  if (act === 'cover') { if (s && covers[i]) { s.cover = covers[i].u; touch(s); if (s !== draft) save(); render(true); } return; }
-  if (act === 'nocover') { if (s) { s.cover = ''; touch(s); if (s !== draft) save(); render(true); } return; }
+  if (act === 'cover') { if (s && covers[i]) { s[coverFor] = covers[i].u; touch(s); if (s !== draft) save(); covEnsure(covers[i].u); render(true); } return; }
+  if (act === 'nocover') { if (s) { s[k === 'albumCover' ? 'albumCover' : 'cover'] = ''; touch(s); if (s !== draft) save(); render(true); } return; }
+  if (act === 'covfor') { coverFor = k === 'albumCover' ? 'albumCover' : 'cover'; render(true); return; }
+  if (act === 'linkcovers') { if (s) linkCovers(s); return; }
   if (act === 'sbfill') {
     if (!s) return;
     var r = parseSbs(sbText);
