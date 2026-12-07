@@ -80,6 +80,17 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .tmr .tt{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;background:var(--field);border-radius:8px;padding:6px 2px;font-size:13px}.tmr .tt.no{color:var(--mu);font-weight:500}
 .tmr .nud{display:flex;gap:5px}.ib{border:0;background:var(--field);border-radius:999px;min-width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:12.5px;font-weight:600}.ib svg{fill:currentColor}.ib.pri{background:var(--ac);color:#fff}
 @media (max-width:700px){.spill{left:14px;transform:none;max-width:calc(100% - 150px);font-size:12px;gap:8px;padding:6px 6px 6px 12px}.spill .t{display:none}}
+.cover .pl{margin-top:16px}.cover .plsl{width:100%;accent-color:#fff;height:4px;margin:0}
+.cover .plt{display:flex;justify-content:space-between;font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:4px}
+.cover .plbtn{display:flex;margin:12px auto 0;width:58px;height:58px;border-radius:50%;background:#fff;border:0;align-items:center;justify-content:center;padding:0}.plbtn svg{width:24px;height:24px;fill:#000}
+.ksheet .tmcirc{position:absolute;left:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--field);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0}.ksheet .tmcirc.on{background:var(--ac);color:#fff}
+.rd.tmr .eyebtn,.rd.tmr .kbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}.rd.tmr .spill{display:none}
+.rd.tmr .al{filter:none;opacity:.5;transform:none}.rd.tmr .al.nx{opacity:1;box-shadow:inset 4px 0 0 var(--ac);background:rgba(250,45,72,.12);border-radius:0 12px 12px 0;padding-left:12px;margin-left:-12px}.rd.tmr .al.tsel{outline:2px solid rgba(255,255,255,.45);outline-offset:-2px;opacity:.9}
+.tcp{display:inline-block;margin-left:10px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 9px;vertical-align:middle;font-style:normal}.al.nx .tcp{background:var(--ac)}
+.tbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:31;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:24px;white-space:nowrap;max-width:calc(100% - 24px)}
+.tbar .tmlab{font-size:13px;font-weight:600}.tbar .t{font-variant-numeric:tabular-nums;font-size:13px;opacity:.65}
+.tpop{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat) + 76px);width:300px;z-index:32;border-radius:18px;padding:14px;display:none}.tpop.show{display:block}
+.tpop b{display:block;font-size:15px}.tpop .tps{font-size:13px;opacity:.7;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tpop .tpt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 10px}.tpop .tmrow{display:flex;gap:8px;flex-wrap:wrap}
 .etab{display:inline-flex;background:var(--field);border-radius:999px;padding:3px}.etab button{border:0;background:none;font-size:14px;font-weight:600;padding:6px 18px;border-radius:999px}.etab button.on{background:var(--card);box-shadow:0 1px 4px var(--sh)}
 .sec{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:18px 14px 6px}
 .fld{padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -273,7 +284,6 @@ input.bad{color:#ff3b30}
 .layer.fade{animation:fadein .28s ease-out}
 .kbtn{position:absolute;right:calc(max(16px,env(safe-area-inset-right,0px)) + 64px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:30;width:54px;height:54px;border-radius:50%;border:0;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;font-size:22px}
 .kbtn::after{content:'';position:absolute;inset:-10px}
-@container lay (min-width:780px){@media (min-height:560px){.kbtn{display:none}}}
 .kinfo{margin-top:16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:10px 12px;--mu:rgba(255,255,255,.55);--line:rgba(255,255,255,.1);--fg:#fff;--glassb:rgba(255,255,255,.14);color:#fff}
 .kt{--lw:60px}.kt.cp{--lw:38px}
 .kth,.ktr{display:grid;grid-template-columns:calc(var(--lw)*2) 1fr var(--lw) var(--lw);align-items:center}
@@ -284,7 +294,7 @@ input.bad{color:#ff3b30}
 .kt svg{display:block;margin:8px auto 4px}
 .kchg{display:grid;grid-template-columns:44px 72px 44px;justify-content:center;align-items:center;gap:10px;padding:10px 0 0}.kchg button{width:44px;height:44px;border-radius:50%;border:0;background:var(--glassb);color:var(--fg);font-size:24px;line-height:1;padding:0}.kchg b{text-align:center;font-size:22px}
 .kt.cp .kchg{grid-template-columns:36px 60px 36px;padding-top:4px}.kt.cp .kchg button{width:36px;height:36px;font-size:20px}.kt.cp .kchg b{font-size:19px}
-.sheet.ksheet{display:block;padding:12px 18px 18px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--fg);max-height:90%;overflow:auto}
+.sheet.ksheet{left:0;right:0;margin:0 auto;width:min(480px,calc(100% - 20px));display:block;padding:12px 18px 18px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--fg);max-height:90%;overflow:auto}
 .ksheet h3{margin:0 0 6px;font-size:18px}.ksheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .krow{display:flex;gap:10px;align-items:center}.krow input,.krow select{flex:1;min-width:0}.krow .seg{margin:0;flex:none;width:auto}
 .cover.ki{width:250px}.cover.ki .art{width:250px;height:250px;font-size:105px}.cover.ki .ct{margin-top:14px}
@@ -312,8 +322,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.19.1';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.0';
 var CHANGES = [
+  { v: '1.20.0', d: '8 Dec 2026', t: 'Player and Timing mode in the reader', s: 'A slider and play/pause button under the cover, Timing mode inside the reader, and a narrower key sheet.', n: ['iPad landscape: the key panel under the cover is gone, the music note button stays like in portrait, and a slider with play and pause sits under the cover (needs Spotify connected; jumping and playing need Premium)', 'The Key, range and BPM sheet is narrower and centred on the iPad', 'New metronome circle at the lower left of the sheet (iPad) starts Timing mode: stamp each line while the lyrics play, tap a line to fix it, Done to leave', 'Play starts this song from its Spotify link when nothing is playing'] },
   { v: '1.19.1', d: '7 Dec 2026', t: 'Easier stamping', s: 'The Timing tab keeps its controls at the top while the lyrics scroll, and moves to the next line after each stamp.', n: ['The status bar and the big Stamp next line button stay pinned at the top', 'The next line to stamp is outlined, and the list scrolls so it sits just below the bar after every stamp (Auto-scroll can be turned off)', 'On an iPad keyboard, the Space bar stamps the next line'] },
   { v: '1.19.0', d: '7 Dec 2026', t: 'Follow Spotify on the iPhone', s: 'The iPhone can now follow the song playing in Spotify, using the line times you stamped on the iPad.', n: ['The Spotify sync page is now in Settings on the iPhone too', 'The reader shows the follow pill, and tapping a timed line can jump Spotify (Premium)', 'The Timing tab stays iPad only: line times are made on the iPad and arrive through sync'] },
   { v: '1.18.0', d: '7 Dec 2026', t: 'Follow Spotify, timed lyrics', s: 'On the iPad the lyrics can follow the song playing in Spotify, with a start time for every line that you can stamp, nudge or snap to the beat.', n: ['New Spotify sync page in Settings (iPad): paste your Client ID, connect, choose whether tapping a line jumps Spotify, and set a global offset', 'The reader follows the song that is playing; if you rewind or fast-forward in Spotify the lyrics catch up', 'Tapping a timed line jumps Spotify to it (Spotify Premium); without Premium it just moves the lyrics and a Follow button brings them back', 'New Timing tab on the Edit song page (iPad): stamp the next line while listening, nudge lines 10 or 100 ms with the triangle buttons, or snap lines to the beat from the song BPM', 'Each line can now keep a start time, and it syncs with the song'] },
@@ -1212,15 +1223,17 @@ function readerP(p) {
   var i0 = p && p.id ? findSong(p.id) : -1, s = i0 < 0 ? song() : db.songs[i0]; if (!s) return '';
   var h1 = hue(s), h2 = (h1 + 140) % 360, name = s.title.jp || s.title.ro || '(untitled)', hide = db.ui.hide;
   if (curLine >= s.lines.length) curLine = 0;
-  var h = '<div class="rd" style="--h:' + h1 + ';--rb:hsl(' + h1 + ',45%,9%);--k:' + KS[db.ui.sz] + '">' +
+  var nxt = tmR ? tmrNext(s) : -1;
+  var h = '<div class="rd' + (tmR ? ' tmr' : '') + '" style="--h:' + h1 + ';--rb:hsl(' + h1 + ',45%,9%);--k:' + KS[db.ui.sz] + '">' +
     '<i class="blob" style="width:520px;height:520px;color:hsl(' + h1 + ',85%,58%);left:-160px;top:-120px"></i>' +
     '<i class="blob" style="width:600px;height:600px;color:hsl(' + h2 + ',75%,55%);right:-200px;bottom:-160px"></i>' +
     navBar(backBtn(), esc(name), '<button class="pill round glass" data-act="edit" data-id="' + s.id + '" aria-label="Edit">' + PEN + '</button>') +
-    '<div class="cover' + (hasKey(s) ? ' ki' : '') + '">' + covH(s, true) + '<div class="ct">' + esc(name) + '</div><div class="ca">' + esc(s.artist) + (s.artist && s.artistRo ? ' · ' : '') + esc(s.artistRo) + '</div>' + (s.album || s.released ? '<div class="ca">' + esc(s.album) + (s.album && s.released ? ' · ' : '') + esc(dateShow(s.released)) + '</div>' : '') + (hasKey(s) ? '<div class="kinfo">' + keyTableHTML(s, true) + '</div>' : '') + '</div><div class="ly" id="sc">';
+    '<div class="cover">' + covH(s, true) + '<div class="ct">' + esc(name) + '</div><div class="ca">' + esc(s.artist) + (s.artist && s.artistRo ? ' · ' : '') + esc(s.artistRo) + '</div>' + (s.album || s.released ? '<div class="ca">' + esc(s.album) + (s.album && s.released ? ' · ' : '') + esc(dateShow(s.released)) + '</div>' : '') + plHTML(s) + '</div><div class="ly" id="sc">';
   s.lines.forEach(function (l, i) {
-    h += '<div class="al' + (i === curLine ? ' act' : '') + '" data-act="line" data-i="' + i + '">' +
-      (l.ro ? '<span class="ro' + (hide.ro ? ' hid' : '') + '">' + esc(l.ro) + '</span>' : '') +
-      (l.jp ? '<div class="jp">' + esc(l.jp) + '</div>' : '') +
+    var chip = tmR ? '<span class="tcp">' + tcText(l, i, nxt) + '</span>' : '';
+    h += '<div class="al' + (i === curLine ? ' act' : '') + (tmR && i === nxt ? ' nx' : '') + (tmR && i === tmRSel ? ' tsel' : '') + '" data-act="line" data-i="' + i + '">' +
+      (l.ro ? '<span class="ro' + (hide.ro ? ' hid' : '') + '">' + esc(l.ro) + (l.jp ? '' : chip) + '</span>' : '') +
+      (l.jp ? '<div class="jp">' + esc(l.jp) + chip + '</div>' : '') +
       (l.en ? '<div class="enw' + (hide.en ? ' hid' : '') + '"><span class="en">' + esc(l.en) + '</span></div>' : '') +
       (l.note ? '<div class="nt">' + esc(l.note) + '</div>' : '') + '</div>';
   });
@@ -1228,6 +1241,7 @@ function readerP(p) {
   if (s.notes) h += '<div class="anote">' + esc(s.notes) + '</div>';
   h += '</div>';
   h += '<button class="eyebtn glass" data-act="vmenu" aria-label="Show or hide languages">' + EYE + '</button>';
+  if (tmR) h += '<div class="tbar glass"><span class="tmlab" id="tmrlab">Timing mode</span><span class="t" id="tmrpos"></span><button class="sbtn pri big" data-act="tmrstamp">Stamp next line</button><button class="sbtn" data-act="tmrdone">Done</button></div><div class="tpop glass" id="tpop"></div>';
   if (spOn()) h += '<div class="spill glass"><b id="spl">' + esc(spStatus(s)) + '</b><span class="t" id="spt"></span><button id="spf" data-act="spfollow" style="display:none">Follow</button></div>';
   if (hasKey(s)) h += '<button class="kbtn glass" data-act="kopen" aria-label="Key, range and BPM">\u266a</button>';
   if (vmenu) h += '<div class="mscrim" data-act="vclose"></div>' + vmenuHTML(s, an.v);
@@ -1390,7 +1404,7 @@ function centre(smooth) {
 }
 function sheetHTML() {
   var cls = an.s ? ' in' : '';
-  if (sheetKind === 'key') { var ks = song(); if (ks) return '<div class="scrim' + cls + '" data-act="keep"></div><div class="sheet ksheet' + cls + '"><div class="grab"></div><h3>Key, range and BPM</h3>' + keyTableHTML(ks, false) + '</div>'; }
+  if (sheetKind === 'key') { var ks = song(); if (ks) return '<div class="scrim' + cls + '" data-act="keep"></div><div class="sheet ksheet' + cls + '"><div class="grab"></div><h3>Key, range and BPM</h3>' + keyTableHTML(ks, false) + (ksNote ? '<div class="sheetnote">' + esc(ksNote) + '</div>' : '') + (ipadMode() ? '<button class="tmcirc' + (tmR ? ' on' : '') + '" data-act="tmrtoggle" aria-label="Timing mode">' + METRO + '</button>' : '') + '</div>'; }
   var body = sheetKind === 'clearpaste'
     ? '<div class="sheetnote">Clear the pasted ' + ({ jp: 'Japanese', ro: 'romaji', en: 'English' })[sheetArg] + ' lyrics? Lines already in the list stay as they are.</div><button class="red" data-act="doclrpaste">Clear pasted lyrics</button><button data-act="keep">Cancel</button>'
     : '<button class="red" data-act="discard">Discard song</button><button data-act="keep">Keep editing</button>';
@@ -1647,7 +1661,7 @@ function draftDirty() { var s = draft; return !!(s && (s.title.jp || s.title.ro 
 function updateAlign() { var el = document.getElementById('align'), s = fs(); if (el && s) el.innerHTML = alignH(s); }
 
 /* ---------- Spotify sync (iPad) ---------- */
-var SPKEY = 'songbook.spotify', spot = null, spMsg = '', spPos = null, spBusy = false, spFollow = true, spState = 'off', tmSel = {}, tmMode = 'stamp', tmSub = 1, tmMsg = '', tmAuto = true, editTab = 'edit';
+var SPKEY = 'songbook.spotify', spot = null, spMsg = '', spPos = null, spBusy = false, spFollow = true, spState = 'off', tmSel = {}, tmMode = 'stamp', tmSub = 1, tmMsg = '', tmAuto = true, editTab = 'edit', tmR = false, tmRSel = -1, spNote = '', spNoteUntil = 0, spDrag = false, ksNote = '';
 var SP_SCOPES = 'user-read-playback-state user-read-currently-playing user-modify-playback-state';
 function spRedirect() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
 function spLoad() {
@@ -1683,8 +1697,8 @@ function spReturn() {
     .then(function () { spMsg = 'Connected.'; }).catch(function () { spMsg = 'Spotify refused the login. Check the Client ID and the redirect address.'; })
     .then(function () { spBusy = false; try { localStorage.removeItem('songbook.spv'); } catch (e) {} render(true); });
 }
-function spApi(method, path) {
-  function go(at) { return fetch('https://api.spotify.com/v1' + path, { method: method, headers: { 'Authorization': 'Bearer ' + at } }); }
+function spApi(method, path, body) {
+  function go(at) { var hd = { 'Authorization': 'Bearer ' + at }; if (body) hd['Content-Type'] = 'application/json'; return fetch('https://api.spotify.com/v1' + path, { method: method, headers: hd, body: body || undefined }); }
   function refresh() { return spToken({ grant_type: 'refresh_token', refresh_token: spot.rt, client_id: spot.cid }); }
   var pr = (spot.exp && Date.now() > spot.exp && spot.rt) ? refresh() : Promise.resolve(spot.at);
   return pr.then(go).then(function (r) { return (r.status === 401 && spot.rt) ? refresh().then(go) : r; });
@@ -1700,7 +1714,7 @@ function spPoll() {
     if (!r.ok) { spState = 'err'; return; }
     return r.json().then(function (j) {
       if (!j || !j.item) { spPos = null; spState = 'idle'; return; }
-      spPos = { ms: (+j.progress_ms || 0) + (t1 - t0) / 2, at: t1, playing: !!j.is_playing, id: j.item.id, name: j.item.name || '' };
+      spPos = { ms: (+j.progress_ms || 0) + (t1 - t0) / 2, at: t1, playing: !!j.is_playing, id: j.item.id, name: j.item.name || '', dur: +j.item.duration_ms || 0 };
       spState = 'ok';
     });
   }).catch(function () { spState = 'err'; });
@@ -1713,10 +1727,54 @@ function spLineAt(sg, pos) { var c = -1, i; for (i = 0; i < sg.lines.length; i++
 function spSeek(ms) {
   ms = Math.max(0, Math.round(ms));
   if (spPos) { spPos.ms = ms; spPos.at = performance.now(); }
-  spApi('PUT', '/me/player/seek?position_ms=' + ms).then(function (r) { if (r.status === 403) { spMsg = 'Spotify only lets Premium accounts jump. Turn off Control in Settings, or use Premium.'; } }).catch(function () {});
+  spApi('PUT', '/me/player/seek?position_ms=' + ms).then(function (r) { if (r.status === 403) spFlash('Spotify needs Premium to jump.'); else if (r.status === 404) spFlash('Open Spotify on a device first.'); }).catch(function () {});
 }
 function fmtP(ms) { if (ms == null) return '\u2013'; var sc = Math.floor(ms / 1000), m = Math.floor(sc / 60); return m + ':' + ('0' + (sc % 60)).slice(-2) + '.' + Math.floor((ms % 1000) / 100); }
 function fmtT(ms) { if (typeof ms !== 'number') return 'not set'; var sc = Math.floor(ms / 1000), m = Math.floor(sc / 60); return m + ':' + ('0' + (sc % 60)).slice(-2) + '.' + ('00' + Math.round(ms % 1000)).slice(-3); }
+function spFlash(t) { spNote = t; spNoteUntil = Date.now() + 3500; }
+function fmtM(ms) { if (!(ms >= 0)) return '0:00'; var sc = Math.floor(ms / 1000); return Math.floor(sc / 60) + ':' + ('0' + (sc % 60)).slice(-2); }
+var PLAYI = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSEI = '<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.4z"/></svg>';
+var METRO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3h7L19 20H5z"/><path d="M12 16L16 7"/><circle cx="16.4" cy="6.2" r="1.1" fill="currentColor"/></svg>';
+function plHTML(sg) {
+  if (!spOn()) return '';
+  return '<div class="pl"><input type="range" class="plsl" id="plsl" min="0" max="1000" step="1" value="0" disabled aria-label="Song position"><div class="plt"><span id="pla">0:00</span><span id="plb">\u2013</span></div><button class="plbtn" id="plbtn" data-i="p" data-act="spplay" aria-label="Play or pause">' + PLAYI + '</button></div>';
+}
+function spCheck(r) { if (r.status === 404) spFlash('Open Spotify on a device first.'); else if (r.status === 403) spFlash('Spotify needs Premium for this.'); }
+function spPlayPause() {
+  var sg = song(); if (!sg) return;
+  if (spPos && spMatch(sg)) {
+    var was = spPos.playing; spPos.ms = spNow(); spPos.at = performance.now(); spPos.playing = !was;
+    spApi('PUT', was ? '/me/player/pause' : '/me/player/play').then(spCheck).catch(function () {});
+  } else {
+    var ids = spIds(sg); if (!ids.length) { spFlash('This song has no Spotify link.'); return; }
+    spApi('PUT', '/me/player/play', JSON.stringify({ uris: ['spotify:track:' + ids[0]] })).then(spCheck).catch(function () {});
+  }
+}
+function tcText(l, i, nx) { return typeof l.t === 'number' ? fmtT(l.t) : (i === nx ? 'next' : '\u2013'); }
+function tmrNext(sg) { var n = -1, i; for (i = 0; i < sg.lines.length; i++) if (n < 0 && typeof sg.lines[i].t !== 'number') n = i; return n; }
+function tmrPop() {
+  var sg = song(), pp = document.getElementById('tpop'); if (!pp) return;
+  if (!tmR || tmRSel < 0 || !sg || !sg.lines[tmRSel]) { pp.className = 'tpop glass'; pp.innerHTML = ''; return; }
+  var l = sg.lines[tmRSel];
+  pp.innerHTML = '<b>Line ' + (tmRSel + 1) + '</b><div class="tps">' + esc(l.jp || l.ro || l.en) + '</div><div class="tpt">' + fmtT(l.t) + '</div><div class="tmrow">' +
+    [['-100', 'l', 1], ['-10', 'l', 0], ['10', 'r', 0], ['100', 'r', 1]].map(function (x) { return '<button class="ib" data-act="tpn" data-k="' + x[0] + '" aria-label="' + x[0] + ' ms">' + TRI(x[1], x[2]) + '</button>'; }).join('') +
+    '<button class="ib pri" data-act="tpst">Stamp here</button><button class="ib" data-act="tpcl">Clear</button><button class="ib" data-act="tpx">Close</button></div>';
+  pp.className = 'tpop glass show';
+}
+function tmrRefresh() {
+  var sg = song(); if (!sg) return;
+  var ls = document.querySelectorAll('#sc .al'), nx = tmrNext(sg), i, c;
+  for (i = 0; i < ls.length; i++) {
+    ls[i].classList.toggle('nx', i === nx); ls[i].classList.toggle('tsel', i === tmRSel);
+    c = ls[i].querySelector('.tcp'); if (c && sg.lines[i]) c.textContent = tcText(sg.lines[i], i, nx);
+  }
+  tmrPop();
+}
+function tmrScroll() {
+  var sc = document.getElementById('sc'), n = sc && sc.querySelector('.al.nx'); if (!n) return;
+  var top = n.offsetTop - sc.clientHeight * 0.33;
+  try { sc.scrollTo({ top: top, behavior: 'smooth' }); } catch (e) { sc.scrollTop = top; }
+}
 function spStatus(sg) {
   if (!spot.at) return 'Not connected';
   if (spState === 'auth') return 'Spotify needs you to connect again';
@@ -1736,8 +1794,18 @@ function spTick() {
   var on = spPos && spMatch(sg), now = on ? spNow() : null;
   if (pg === 'read') {
     var l = document.getElementById('spl'), t = document.getElementById('spt'), f = document.getElementById('spf');
-    if (l) l.textContent = spStatus(sg); if (t) t.textContent = on ? fmtP(now) : ''; if (f) f.style.display = (on && !spFollow) ? '' : 'none';
-    if (on && spFollow) { var c = spLineAt(sg, now); if (c >= 0 && c !== curLine) setCurLine(c); }
+    var sl = document.getElementById('plsl'), pb = document.getElementById('plbtn');
+    if (sl) {
+      var dur = (on && spPos.dur) || 0, pa = document.getElementById('pla'), pz = document.getElementById('plb');
+      sl.disabled = !(on && dur && spot.ctl);
+      if (on && dur) { sl.max = dur; if (!spDrag) { sl.value = Math.min(now, dur); if (pa) pa.textContent = fmtM(now); } } else { sl.value = 0; if (pa) pa.textContent = '0:00'; }
+      if (pz) pz.textContent = dur ? fmtM(dur) : '\u2013';
+    }
+    if (pb) { var want = (on && spPos.playing) ? 'u' : 'p'; if (pb.getAttribute('data-i') !== want) { pb.setAttribute('data-i', want); pb.innerHTML = want === 'u' ? PAUSEI : PLAYI; } }
+    var tl = document.getElementById('tmrlab'), tp = document.getElementById('tmrpos');
+    if (tl) tl.textContent = (spNote && Date.now() < spNoteUntil) ? spNote : 'Timing mode'; if (tp) tp.textContent = on ? fmtP(now) : '\u2013';
+    if (l) l.textContent = (spNote && Date.now() < spNoteUntil) ? spNote : spStatus(sg); if (t) t.textContent = on ? fmtP(now) : ''; if (f) f.style.display = (on && !spFollow) ? '' : 'none';
+    if (on && spFollow && !tmR) { var c = spLineAt(sg, now); if (c >= 0 && c !== curLine) setCurLine(c); }
   } else if (pg === 'edit' && editTab === 'timing') {
     var a = document.getElementById('tmstat'), b = document.getElementById('tmpos'); if (a) a.textContent = spStatus(sg); if (b) b.textContent = on ? fmtP(now) : '\u2013';
     var rows = document.querySelectorAll('.tmr'), ci = on ? spLineAt(sg, now) : -1, k;
@@ -1799,6 +1867,7 @@ function spotP() {
 
 /* ---------- events ---------- */
 document.addEventListener('scroll', function () { if (wpop) closeWord(); }, true);
+document.addEventListener('change', function (e) { var t = e.target; if (t && t.id === 'plsl') { spDrag = false; if (spot && !t.disabled) { spSeek(+t.value); spFollow = true; } } });
 document.addEventListener('keydown', function (e) {
   if (e.code !== 'Space' || !db || cp().p !== 'edit' || editTab !== 'timing' || tmMode !== 'stamp') return;
   if (/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target && e.target.tagName) || '')) return;
@@ -1880,8 +1949,33 @@ document.addEventListener('click', function (e) {
   if (act === 'panel') { setPanel(!panelOpen); return; }
   if (act === 'home') { goHome(); return; }
   if (act === 'tab') { if (k === 'add') { if (!draftDirty()) resetDraft(); push({ p: 'form' }); } return; }
-  if (act === 'open') { curLine = 0; if (ipadMode()) { if (pmode()) openDetail({ p: 'read', id: id }); else openFromHome({ p: 'read', id: id }); } else push({ p: 'read', id: id }); return; }
+  if (act === 'open') { curLine = 0; tmR = false; tmRSel = -1; if (ipadMode()) { if (pmode()) openDetail({ p: 'read', id: id }); else openFromHome({ p: 'read', id: id }); } else push({ p: 'read', id: id }); return; }
   if (act === 'edit') { editTab = 'edit'; tmMsg = ''; tmSel = {}; push({ p: 'edit', id: id }); return; }
+  if (act === 'spplay') { spPlayPause(); return; }
+  if (act === 'tmrtoggle') {
+    if (!tmR && !spOn()) { ksNote = 'Connect Spotify first: Settings, then Spotify sync.'; render(true); return; }
+    tmR = !tmR; tmRSel = -1; ksNote = '';
+    closeAnim('.sheet,.scrim', function () { sheet = false; render(true); if (tmR) { tmrRefresh(); tmrScroll(); } });
+    return;
+  }
+  if (act === 'tmrdone') { tmR = false; tmRSel = -1; render(true); return; }
+  if (act === 'tmrstamp' || act === 'tpst' || act === 'tpn' || act === 'tpcl' || act === 'tpx') {
+    var rs2 = song(); if (!rs2) return;
+    var rn = spPos && spMatch(rs2) ? spNow() : null, ch = false;
+    if (act === 'tpx') { tmRSel = -1; tmrRefresh(); return; }
+    if (act === 'tmrstamp') {
+      var nx2 = tmrNext(rs2);
+      if (rn == null) spFlash('Start the song in Spotify first.'); else if (nx2 < 0) spFlash('Every line has a time.'); else { rs2.lines[nx2].t = Math.max(0, Math.round(rn - spot.off)); ch = true; }
+    } else if (tmRSel >= 0 && rs2.lines[tmRSel]) {
+      var ln2 = rs2.lines[tmRSel];
+      if (act === 'tpst') { if (rn == null) spFlash('Start the song in Spotify first.'); else { ln2.t = Math.max(0, Math.round(rn - spot.off)); ch = true; } }
+      else if (act === 'tpcl') { ln2.t = null; ch = true; }
+      else if (typeof ln2.t === 'number') { ln2.t = Math.max(0, ln2.t + (+k)); ch = true; }
+    }
+    if (ch) { touch(rs2); save(); }
+    tmrRefresh(); if (act === 'tmrstamp' && ch) tmrScroll();
+    return;
+  }
   if (act === 'etab') { editTab = k === 'timing' ? 'timing' : 'edit'; tmMsg = ''; render(true); return; }
   if (act === 'spconnect') { spConnect(); return; }
   if (act === 'spdisc') { spot.at = ''; spot.rt = ''; spot.exp = 0; spPos = null; spMsg = 'Disconnected.'; spSave(); render(true); return; }
@@ -1927,6 +2021,7 @@ document.addEventListener('click', function (e) {
   if (act === 'line') {
     if (t.parentNode && t.parentNode.id === 'sc') {
       if (i === curLine) { var wi = wordRange(e, t); if (wi) { if (prevWord && prevWord.node === wi.node && wi.idx >= prevWord.s && wi.idx < prevWord.e) return; openWord(wi); return; } }
+      if (tmR) { tmRSel = i; tmrRefresh(); return; }
       curLine = i;
       var ls = document.querySelectorAll('.al'), j;
       for (j = 0; j < ls.length; j++) { if (j === i) ls[j].classList.add('act'); else ls[j].classList.remove('act'); }
@@ -1952,7 +2047,7 @@ document.addEventListener('click', function (e) {
   }
   if (act === 'wdel') { delete wordsLoad().s[t.getAttribute('data-w')]; wordsSave(); render(true); return; }
   if (act === 'vmenu') { setVMenu(!vmenu); return; }
-  if (act === 'kopen') { sheet = true; sheetKind = 'key'; an.s = 1; render(true); return; }
+  if (act === 'kopen') { ksNote = ''; sheet = true; sheetKind = 'key'; an.s = 1; render(true); return; }
   if (act === 'kshift' || act === 'kmin') {
     var ks = fs(); if (!ks) return;
     if (act === 'kshift') ks.kshift = Math.max(-12, Math.min(12, (ks.kshift || 0) + (+k)));
@@ -2079,6 +2174,7 @@ document.addEventListener('input', function (e) {
   if (t.id === 'q') { query = t.value; var pos = t.selectionStart; render(true); var q2 = document.getElementById('q'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (x) {} } return; }
   if (t.hasAttribute('data-u')) { db.ui[t.getAttribute('data-u')] = parseNote(t.value); save(); return; }
   var s = fs();
+  if (t.id === 'plsl') { spDrag = true; var pa2 = document.getElementById('pla'); if (pa2) pa2.textContent = fmtM(+t.value); return; }
   if (t.hasAttribute('data-sb')) { sbText = t.value; return; }
   if (t.hasAttribute('data-sp')) { spot[t.getAttribute('data-sp')] = t.value.trim(); spSave(); return; }
   if (t.hasAttribute('data-tsel')) { tmSel[t.getAttribute('data-tsel')] = t.checked; return; }
