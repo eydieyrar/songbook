@@ -76,6 +76,7 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .tmr .n{color:var(--mu);font-size:12px}.tmr .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tmr .tt{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;background:var(--field);border-radius:8px;padding:6px 2px;font-size:13px}.tmr .tt.no{color:var(--mu);font-weight:500}
 .tmr .nud{display:flex;gap:5px}.ib{border:0;background:var(--field);border-radius:999px;min-width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:12.5px;font-weight:600}.ib svg{fill:currentColor}.ib.pri{background:var(--ac);color:#fff}
+@media (max-width:700px){.spill{left:14px;transform:none;max-width:calc(100% - 150px);font-size:12px;gap:8px;padding:6px 6px 6px 12px}.spill .t{display:none}}
 .etab{display:inline-flex;background:var(--field);border-radius:999px;padding:3px}.etab button{border:0;background:none;font-size:14px;font-weight:600;padding:6px 18px;border-radius:999px}.etab button.on{background:var(--card);box-shadow:0 1px 4px var(--sh)}
 .sec{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:18px 14px 6px}
 .fld{padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -308,8 +309,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.18.0';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.19.0';
 var CHANGES = [
+  { v: '1.19.0', d: '7 Dec 2026', t: 'Follow Spotify on the iPhone', s: 'The iPhone can now follow the song playing in Spotify, using the line times you stamped on the iPad.', n: ['The Spotify sync page is now in Settings on the iPhone too', 'The reader shows the follow pill, and tapping a timed line can jump Spotify (Premium)', 'The Timing tab stays iPad only: line times are made on the iPad and arrive through sync'] },
   { v: '1.18.0', d: '7 Dec 2026', t: 'Follow Spotify, timed lyrics', s: 'On the iPad the lyrics can follow the song playing in Spotify, with a start time for every line that you can stamp, nudge or snap to the beat.', n: ['New Spotify sync page in Settings (iPad): paste your Client ID, connect, choose whether tapping a line jumps Spotify, and set a global offset', 'The reader follows the song that is playing; if you rewind or fast-forward in Spotify the lyrics catch up', 'Tapping a timed line jumps Spotify to it (Spotify Premium); without Premium it just moves the lyrics and a Follow button brings them back', 'New Timing tab on the Edit song page (iPad): stamp the next line while listening, nudge lines 10 or 100 ms with the triangle buttons, or snap lines to the beat from the song BPM', 'Each line can now keep a start time, and it syncs with the song'] },
   { v: '1.17.0', d: '7 Dec 2026', t: 'Two covers on every song', s: 'Songs you add in the app can now keep both the single cover and the album cover, so the cover flips in the reader.', n: ['Adding a song with an album link and a single link now saves both covers', 'The edit page shows a Single cover and an Album cover, each with its own remove button', 'New button Get from the links reads both covers from the Spotify links on the page', 'Find covers can now be used for the single or for the album cover'] },
   { v: '1.16.1', d: '27 Nov 2026', t: 'Tap tempo removed', s: 'The Tap button is gone from the key sheet and the edit page.', n: ['The BPM row in the key and range sheet shows only the value, in the same place as before', 'The BPM box on the edit and new song page has no Tap button'] },
@@ -1339,7 +1341,7 @@ function setP() {
       return '<div class="rb"><span class="rhp' + (b[3] ? ' hid' : '') + '">' + b[0] + '</span><div class="rj">' + b[1] + '</div><span class="rk">' + b[2] + '</span></div>';
     }).join('') + '<div class="rn">Middle line: romaji hidden</div></div>' +
     '<div class="sec">Your range</div><div class="grp"><div class="fld"><label>Lowest comfortable note</label><input data-u="myLow" value="' + esc(noteName(db.ui.myLow)) + '" placeholder="B2" autocapitalize="characters" autocorrect="off"></div><div class="fld"><label>Highest comfortable note</label><input data-u="myHigh" value="' + esc(noteName(db.ui.myHigh)) + '" placeholder="F#4" autocapitalize="characters" autocorrect="off"></div></div>' +
-    '<div class="sec">Library</div><div class="grp"><div class="row" data-act="push" data-p="jpdb"><div class="sp"><b>Dictionary</b><small>' + (jpKey() ? 'jpdb, with Jotoba as backup' : 'Jotoba') + '</small></div>' + CHEV + '</div>' + (ipadMode() ? '<div class="row" data-act="push" data-p="spot"><div class="sp"><b>Spotify sync</b><small>' + (spot && spot.at ? 'Connected' : 'Follow the song playing in Spotify') + '</small></div>' + CHEV + '</div>' : '') + '<div class="row" data-act="push" data-p="words"><div class="sp"><b>Saved words</b><small>' + Object.keys(wordsLoad().s).length + ' saved from word lookups</small></div>' + CHEV + '</div><div class="row" data-act="push" data-p="sync"><div class="sp"><b>Sync</b><small>' + (cfg ? esc(cfg.owner + '/' + cfg.repo) : 'Off') + '</small></div><small class="syncmsg">' + esc(cfg ? syncMsg : '') + '</small>' + CHEV + '</div>' +
+    '<div class="sec">Library</div><div class="grp"><div class="row" data-act="push" data-p="jpdb"><div class="sp"><b>Dictionary</b><small>' + (jpKey() ? 'jpdb, with Jotoba as backup' : 'Jotoba') + '</small></div>' + CHEV + '</div>' + (true ? '<div class="row" data-act="push" data-p="spot"><div class="sp"><b>Spotify sync</b><small>' + (spot && spot.at ? 'Connected' : 'Follow the song playing in Spotify') + '</small></div>' + CHEV + '</div>' : '') + '<div class="row" data-act="push" data-p="words"><div class="sp"><b>Saved words</b><small>' + Object.keys(wordsLoad().s).length + ' saved from word lookups</small></div>' + CHEV + '</div><div class="row" data-act="push" data-p="sync"><div class="sp"><b>Sync</b><small>' + (cfg ? esc(cfg.owner + '/' + cfg.repo) : 'Off') + '</small></div><small class="syncmsg">' + esc(cfg ? syncMsg : '') + '</small>' + CHEV + '</div>' +
     '<div class="row" data-act="push" data-p="backup"><div class="sp"><b>Backup</b><small>Copy or restore your songs as text</small></div>' + CHEV + '</div></div>' +
     '<div class="sec">About</div><div class="grp"><div class="row" data-act="push" data-p="ver"><div class="sp"><b>Version</b><small>What changed in each update</small></div><small>' + VER + '</small>' + CHEV + '</div></div></div>';
 }
@@ -1650,7 +1652,7 @@ function spLoad() {
 }
 function spSave() { try { localStorage.setItem(SPKEY, JSON.stringify(spot)); } catch (e) {} }
 spLoad();
-function spOn() { return !!(spot && spot.at && ipadMode()); }
+function spOn() { return !!(spot && spot.at); }
 function b64u(buf) { var o = '', a = new Uint8Array(buf), i; for (i = 0; i < a.length; i++) o += String.fromCharCode(a[i]); return btoa(o).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function spForm(o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); }
 function spConnect() {
@@ -1779,7 +1781,7 @@ function spotP() {
     '<div class="sec">Tapping a line</div><div class="seg solo"><button data-act="spctl" data-k="1" class="' + (spot.ctl ? 'on' : '') + '">Jump Spotify</button><button data-act="spctl" data-k="0" class="' + (!spot.ctl ? 'on' : '') + '">Only the lyrics</button></div>' +
     '<div class="sheetnote" style="margin-top:-8px">Jumping needs Spotify Premium. Without it the lyrics move and a Follow button brings them back.</div>' +
     '<div class="sec">Global offset</div><div class="grp"><div class="row" style="cursor:default"><div class="sp"><b>' + (spot.off >= 0 ? '+' : '') + spot.off + ' ms</b><small>Raise it if the lyrics arrive too early</small></div><button class="ib" data-act="spoff" data-k="-50" aria-label="50 ms less">' + TRI('l', 0) + '</button><button class="ib" data-act="spoff" data-k="50" aria-label="50 ms more">' + TRI('r', 0) + '</button></div></div>' +
-    '<div class="sheetnote">Redirect address to register in your Spotify app: ' + esc(spRedirect()) + '</div></div>';
+    '<div class="sheetnote">Redirect address to register in your Spotify app: ' + esc(spRedirect()) + '</div>' + (ipadMode() ? '' : '<div class="sheetnote">Line times are made on the iPad (Edit song, then Timing) and arrive here through sync.</div>') + '</div>';
 }
 
 /* ---------- events ---------- */
