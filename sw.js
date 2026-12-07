@@ -1,4 +1,4 @@
-var VERSION = '1.20.10';
+var VERSION = '1.20.11';
 var CACHE = 'songbook-' + VERSION;
 var FILES = ['./', 'index.html', 'manifest.json', 'icon.png'];
 self.addEventListener('install', function (e) {
