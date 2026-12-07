@@ -84,11 +84,11 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .cover .plt{display:flex;justify-content:space-between;font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:4px}
 .cover .plbtn{display:flex;margin:12px auto 0;width:58px;height:58px;border-radius:50%;background:#fff;border:0;align-items:center;justify-content:center;padding:0}.plbtn svg{width:24px;height:24px;fill:#000}
 .ksheet .tmcirc{position:absolute;left:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--field);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0}.ksheet .tmcirc.on{background:var(--ac);color:#fff}
-.rd.tmr .eyebtn,.rd.tmr .kbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}.rd.tmr .spill{display:none}
+.rd.tmr .spill{display:none}
 .rd.tmr .al{filter:none;opacity:.5;transform:none}.rd.tmr .al.nx{opacity:1;box-shadow:inset 4px 0 0 var(--ac);background:rgba(250,45,72,.12);border-radius:0 12px 12px 0;padding-left:12px;margin-left:-12px}.rd.tmr .al.tsel{outline:2px solid rgba(255,255,255,.45);outline-offset:-2px;opacity:.9}
 .tcp{display:inline-block;margin-left:10px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 9px;vertical-align:middle;font-style:normal}.al.nx .tcp{background:var(--ac)}
-.tbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:31;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;border-radius:26px;white-space:nowrap;max-width:calc(100% - 24px)}
-.tbar{align-items:center}.tbar .tbr{display:flex;align-items:center;justify-content:center;gap:10px}.tbar .tbt{font-size:18px;font-weight:600;opacity:.55;text-align:center}.tbar .tbt .t{font-size:14px;font-weight:500;margin-left:10px;font-variant-numeric:tabular-nums}.tbar .ib[disabled]{opacity:.35}.tbar .sbtn.big{min-width:150px}
+.tbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:31;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;border-radius:26px;white-space:nowrap;max-width:calc(100% - 24px)}
+.tbar{align-items:center}.tbar .tbr{display:flex;align-items:center;justify-content:center;gap:10px}.tbar .tbt{font-size:18px;font-weight:600;opacity:.55;text-align:center}.tbar .ib[disabled],.tbar .sbtn[disabled]{opacity:.35}.tbar .sbtn.big{min-width:130px}.tbar .sbtn.sb2{min-width:92px}
 .tbar .tmlab{font-size:13px;font-weight:600}.tbar .t{font-variant-numeric:tabular-nums;font-size:13px;opacity:.65}
 .tpop{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--sat) + 76px);width:300px;z-index:32;border-radius:18px;padding:14px;display:none}.tpop.show{display:block}
 .tpop b{display:block;font-size:15px}.tpop .tps{font-size:13px;opacity:.7;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tpop .tpt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 10px}.tpop .tmrow{display:flex;gap:8px;flex-wrap:wrap}
@@ -326,8 +326,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.5';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.6';
 var CHANGES = [
+  { v: '1.20.6', d: '8 Dec 2026', t: 'Timing card tidy-up', s: 'The note and eye buttons stay put in Timing mode, and the card has Clear, Stamp and Done in one centred row.', n: ['The note and eye buttons no longer move up in Timing mode; the card sits on the same bottom edge', 'Clear is back, on the left of Stamp, the same size as Done so Stamp stays centred', 'The running song time is removed from the card (the player shows it)'] },
   { v: '1.20.5', d: '8 Dec 2026', t: 'New Timing button icon', s: 'The Timing mode circle now shows lines of text with a clock.', n: ['Icon changed from a metronome to lines with a clock'] },
   { v: '1.20.4', d: '8 Dec 2026', t: 'Simpler Timing island', s: 'The Timing mode bar has fewer buttons, all centred.', n: ['One Stamp button: it stamps the next line, or the line you tapped; the separate Stamp here and Clear buttons are gone', 'The Timing mode title sits faintly above the buttons, centred, with the song time', 'The line number and time label is gone, since the time is already on each line'] },
   { v: '1.20.3', d: '8 Dec 2026', t: 'Spotify status above the cover', s: 'In landscape the Following Spotify pill sits above the cover, centred on it.', n: ['iPad landscape: the status pill moved from the bottom to just above the cover art, centred on it; portrait and iPhone keep it at the bottom', 'The pill stays visible in Timing mode in landscape'] },
@@ -1250,7 +1251,7 @@ function readerP(p) {
   if (s.notes) h += '<div class="anote">' + esc(s.notes) + '</div>';
   h += '</div>';
   h += '<button class="eyebtn glass" data-act="vmenu" aria-label="Show or hide languages">' + EYE + '</button>';
-  if (tmR) h += '<div class="tbar glass"><div class="tbt"><span id="tmrlab">Timing mode</span><span class="t" id="tmrpos"></span></div><div class="tbr a">' + [['-100', 'l', 1], ['-10', 'l', 0], ['10', 'r', 0], ['100', 'r', 1]].map(function (x) { return '<button class="ib" data-act="tpn" data-k="' + x[0] + '" aria-label="' + x[0] + ' ms">' + TRI(x[1], x[2]) + '</button>'; }).join('') + '</div><div class="tbr"><button class="sbtn pri big" data-act="tmrstamp">Stamp</button><button class="sbtn" data-act="tmrdone">Done</button></div></div>';
+  if (tmR) h += '<div class="tbar glass"><div class="tbt"><span id="tmrlab">Timing mode</span></div><div class="tbr a">' + [['-100', 'l', 1], ['-10', 'l', 0], ['10', 'r', 0], ['100', 'r', 1]].map(function (x) { return '<button class="ib" data-act="tpn" data-k="' + x[0] + '" aria-label="' + x[0] + ' ms">' + TRI(x[1], x[2]) + '</button>'; }).join('') + '</div><div class="tbr"><button class="sbtn sb2" data-act="tpcl">Clear</button><button class="sbtn pri big" data-act="tmrstamp">Stamp</button><button class="sbtn sb2" data-act="tmrdone">Done</button></div></div>';
   if (spOn()) h += '<div class="spill glass"><b id="spl">' + esc(spStatus(s)) + '</b><span class="t" id="spt"></span><button id="spf" data-act="spfollow" style="display:none">Follow</button></div>';
   if (hasKey(s)) h += '<button class="kbtn glass" data-act="kopen" aria-label="Key, range and BPM">\u266a</button>';
   if (vmenu) h += '<div class="mscrim" data-act="vclose"></div>' + vmenuHTML(s, an.v);
@@ -1762,7 +1763,7 @@ function spPlayPause() {
 function tcText(l, i, nx) { return typeof l.t === 'number' ? fmtT(l.t) : (i === nx ? 'next' : '\u2013'); }
 function tmrNext(sg) { var n = -1, i; for (i = 0; i < sg.lines.length; i++) if (n < 0 && typeof sg.lines[i].t !== 'number') n = i; return n; }
 function tmrPop() {
-  var sg = song(), on = !!(tmR && tmRSel >= 0 && sg && sg.lines[tmRSel] && typeof sg.lines[tmRSel].t === 'number'), bs = document.querySelectorAll('.tbar .tbr.a button'), i;
+  var sg = song(), on = !!(tmR && tmRSel >= 0 && sg && sg.lines[tmRSel] && typeof sg.lines[tmRSel].t === 'number'), bs = document.querySelectorAll('.tbar .tbr.a button, .tbar [data-act=tpcl]'), i;
   for (i = 0; i < bs.length; i++) bs[i].disabled = !on;
 }
 function tmrRefresh() {
@@ -1963,7 +1964,7 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (act === 'tmrdone') { tmR = false; tmRSel = -1; tmRManual = false; render(true); return; }
-  if (act === 'tmrstamp' || act === 'tpn') {
+  if (act === 'tmrstamp' || act === 'tpn' || act === 'tpcl') {
     var rs2 = song(); if (!rs2) return;
     var rn = spPos && spMatch(rs2) ? spNow() : null, ch = false;
     if (act === 'tmrstamp') {
@@ -1971,7 +1972,8 @@ document.addEventListener('click', function (e) {
       if (rn == null) spFlash('Start the song in Spotify first.'); else if (tg < 0) spFlash('Every line has a time.'); else { rs2.lines[tg].t = Math.max(0, Math.round(rn - spot.off)); tmRSel = tg; tmRManual = false; ch = true; }
     } else if (tmRSel < 0 || !rs2.lines[tmRSel] || typeof rs2.lines[tmRSel].t !== 'number') {
       spFlash('Tap a stamped line first.');
-    } else { rs2.lines[tmRSel].t = Math.max(0, rs2.lines[tmRSel].t + (+k)); ch = true; }
+    } else if (act === 'tpcl') { rs2.lines[tmRSel].t = null; ch = true; }
+    else { rs2.lines[tmRSel].t = Math.max(0, rs2.lines[tmRSel].t + (+k)); ch = true; }
     if (ch) { touch(rs2); save(); }
     tmrRefresh(); if (act === 'tmrstamp' && ch) tmrScroll();
     return;
