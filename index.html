@@ -326,8 +326,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.4';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.5';
 var CHANGES = [
+  { v: '1.20.5', d: '8 Dec 2026', t: 'New Timing button icon', s: 'The Timing mode circle now shows lines of text with a clock.', n: ['Icon changed from a metronome to lines with a clock'] },
   { v: '1.20.4', d: '8 Dec 2026', t: 'Simpler Timing island', s: 'The Timing mode bar has fewer buttons, all centred.', n: ['One Stamp button: it stamps the next line, or the line you tapped; the separate Stamp here and Clear buttons are gone', 'The Timing mode title sits faintly above the buttons, centred, with the song time', 'The line number and time label is gone, since the time is already on each line'] },
   { v: '1.20.3', d: '8 Dec 2026', t: 'Spotify status above the cover', s: 'In landscape the Following Spotify pill sits above the cover, centred on it.', n: ['iPad landscape: the status pill moved from the bottom to just above the cover art, centred on it; portrait and iPhone keep it at the bottom', 'The pill stays visible in Timing mode in landscape'] },
   { v: '1.20.2', d: '8 Dec 2026', t: 'Adjust buttons in the Timing island', s: 'In Timing mode the 10 and 100 ms buttons now sit in the floating bar and act on the selected line.', n: ['The floating bar has two rows: the selected line with its triangle buttons, Stamp here and Clear, then the song time, Stamp next line and Done', 'After a stamp, that line becomes the selected one so you can nudge it straight away', 'Tap a line to select it, tap it again to deselect; the separate panel is gone'] },
@@ -1742,7 +1743,7 @@ function fmtT(ms) { if (typeof ms !== 'number') return 'not set'; var sc = Math.
 function spFlash(t) { spNote = t; spNoteUntil = Date.now() + 3500; }
 function fmtM(ms) { if (!(ms >= 0)) return '0:00'; var sc = Math.floor(ms / 1000); return Math.floor(sc / 60) + ':' + ('0' + (sc % 60)).slice(-2); }
 var PLAYI = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSEI = '<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.4z"/></svg>';
-var METRO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3h7L19 20H5z"/><path d="M12 16L16 7"/><circle cx="16.4" cy="6.2" r="1.1" fill="currentColor"/></svg>';
+var METRO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 11h8M4 16h6"/><circle cx="17.5" cy="15.5" r="4.5"/><path d="M17.5 13.2v2.6l1.6 1"/></svg>';
 function plHTML(sg) {
   if (!spOn()) return '';
   return '<div class="pl"><input type="range" class="plsl" id="plsl" min="0" max="1000" step="1" value="0" disabled aria-label="Song position"><div class="plt"><span id="pla">0:00</span><span id="plb">\u2013</span></div><button class="plbtn" id="plbtn" data-i="p" data-act="spplay" aria-label="Play or pause">' + PLAYI + '</button></div>';
