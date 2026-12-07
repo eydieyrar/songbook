@@ -72,6 +72,9 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .tm .tmrow input[type=number],.tm .tmrow select{background:var(--field);border:0;border-radius:10px;padding:8px 10px;font-size:14px;width:auto}.tm .tmrow input[type=number]{width:88px}
 .tm .lg2{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:12.5px;margin-top:10px}.tm .lg2 span{display:inline-flex;align-items:center;gap:6px}.tm .lg2 svg{fill:currentColor}
 .tmlist{background:var(--card);border-radius:14px;overflow:hidden}
+.tm .tmstick{position:sticky;top:0;z-index:6;background:var(--bg);padding:2px 0 10px;box-shadow:0 10px 12px -10px var(--sh)}
+.sbtn.big{font-size:17px;padding:14px 26px;flex:1}
+.tmr.nx{box-shadow:inset 3px 0 0 var(--ac);background:rgba(250,45,72,.07)}
 .tmr{display:grid;grid-template-columns:24px 22px minmax(0,1fr) 92px auto;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}.tmr:last-child{border-bottom:0}.tmr.act{background:rgba(250,45,72,.14)}
 .tmr .n{color:var(--mu);font-size:12px}.tmr .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tmr .tt{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;background:var(--field);border-radius:8px;padding:6px 2px;font-size:13px}.tmr .tt.no{color:var(--mu);font-weight:500}
@@ -309,8 +312,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.19.0';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.19.1';
 var CHANGES = [
+  { v: '1.19.1', d: '7 Dec 2026', t: 'Easier stamping', s: 'The Timing tab keeps its controls at the top while the lyrics scroll, and moves to the next line after each stamp.', n: ['The status bar and the big Stamp next line button stay pinned at the top', 'The next line to stamp is outlined, and the list scrolls so it sits just below the bar after every stamp (Auto-scroll can be turned off)', 'On an iPad keyboard, the Space bar stamps the next line'] },
   { v: '1.19.0', d: '7 Dec 2026', t: 'Follow Spotify on the iPhone', s: 'The iPhone can now follow the song playing in Spotify, using the line times you stamped on the iPad.', n: ['The Spotify sync page is now in Settings on the iPhone too', 'The reader shows the follow pill, and tapping a timed line can jump Spotify (Premium)', 'The Timing tab stays iPad only: line times are made on the iPad and arrive through sync'] },
   { v: '1.18.0', d: '7 Dec 2026', t: 'Follow Spotify, timed lyrics', s: 'On the iPad the lyrics can follow the song playing in Spotify, with a start time for every line that you can stamp, nudge or snap to the beat.', n: ['New Spotify sync page in Settings (iPad): paste your Client ID, connect, choose whether tapping a line jumps Spotify, and set a global offset', 'The reader follows the song that is playing; if you rewind or fast-forward in Spotify the lyrics catch up', 'Tapping a timed line jumps Spotify to it (Spotify Premium); without Premium it just moves the lyrics and a Follow button brings them back', 'New Timing tab on the Edit song page (iPad): stamp the next line while listening, nudge lines 10 or 100 ms with the triangle buttons, or snap lines to the beat from the song BPM', 'Each line can now keep a start time, and it syncs with the song'] },
   { v: '1.17.0', d: '7 Dec 2026', t: 'Two covers on every song', s: 'Songs you add in the app can now keep both the single cover and the album cover, so the cover flips in the reader.', n: ['Adding a song with an album link and a single link now saves both covers', 'The edit page shows a Single cover and an Album cover, each with its own remove button', 'New button Get from the links reads both covers from the Spotify links on the page', 'Find covers can now be used for the single or for the album cover'] },
@@ -1643,7 +1647,7 @@ function draftDirty() { var s = draft; return !!(s && (s.title.jp || s.title.ro 
 function updateAlign() { var el = document.getElementById('align'), s = fs(); if (el && s) el.innerHTML = alignH(s); }
 
 /* ---------- Spotify sync (iPad) ---------- */
-var SPKEY = 'songbook.spotify', spot = null, spMsg = '', spPos = null, spBusy = false, spFollow = true, spState = 'off', tmSel = {}, tmMode = 'stamp', tmSub = 1, tmMsg = '', editTab = 'edit';
+var SPKEY = 'songbook.spotify', spot = null, spMsg = '', spPos = null, spBusy = false, spFollow = true, spState = 'off', tmSel = {}, tmMode = 'stamp', tmSub = 1, tmMsg = '', tmAuto = true, editTab = 'edit';
 var SP_SCOPES = 'user-read-playback-state user-read-currently-playing user-modify-playback-state';
 function spRedirect() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
 function spLoad() {
@@ -1750,14 +1754,21 @@ function triBtns(kind, id) {
   var a = kind === 'row' ? ' data-act="nudge" data-i="' + id + '"' : ' data-act="shift"';
   return [['-100', 'l', 1, '100 ms earlier'], ['-10', 'l', 0, '10 ms earlier'], ['10', 'r', 0, '10 ms later'], ['100', 'r', 1, '100 ms later']].map(function (x) { return '<button class="ib"' + a + ' data-k="' + x[0] + '" aria-label="' + x[3] + '">' + TRI(x[1], x[2]) + '</button>'; }).join('');
 }
+function tmScrollNext() {
+  var b = document.querySelector('.tm'), r = b && b.querySelector('.tmr.nx'), st = b && b.querySelector('.tmstick');
+  if (!b || !r) return;
+  var d = r.getBoundingClientRect().top - (st ? st.getBoundingClientRect().bottom : b.getBoundingClientRect().top) - 10;
+  try { b.scrollTo({ top: b.scrollTop + d, behavior: 'smooth' }); } catch (e) { b.scrollTop += d; }
+}
 function etabSeg() { return '<span class="etab"><button data-act="etab" data-k="edit" class="' + (editTab === 'edit' ? 'on' : '') + '">Edit</button><button data-act="etab" data-k="timing" class="' + (editTab === 'timing' ? 'on' : '') + '">Timing</button></span>'; }
 function timingP(sg, save) {
   var now = spPos && spMatch(sg) ? spNow() : null, nl = sg.lines.length, i, h;
-  h = navBar(backBtn(), etabSeg(), save) + '<div class="body tm"><div class="tmbox"><div class="tmst"><b id="tmstat">' + esc(spStatus(sg)) + '</b><span class="t" id="tmpos">' + fmtP(now) + '</span></div>' +
-    (spOn() ? '' : '<div class="sheetnote">Connect Spotify first: Settings, then Spotify sync.</div>') + (tmMsg ? '<div class="sheetnote">' + esc(tmMsg) + '</div>' : '') + '</div>' +
-    '<div class="seg solo" style="margin-bottom:12px"><button data-act="tmmode" data-k="stamp" class="' + (tmMode === 'stamp' ? 'on' : '') + '">A \u00b7 Stamp by hand</button><button data-act="tmmode" data-k="snap" class="' + (tmMode === 'snap' ? 'on' : '') + '">B \u00b7 Snap to the beat</button></div>';
+  h = navBar(backBtn(), etabSeg(), save) + '<div class="body tm"><div class="tmstick"><div class="tmbox" style="margin:0"><div class="tmst"><b id="tmstat">' + esc(spStatus(sg)) + '</b><span class="t" id="tmpos">' + fmtP(now) + '</span></div>' +
+    (spOn() ? '' : '<div class="sheetnote">Connect Spotify first: Settings, then Spotify sync.</div>') + (tmMsg ? '<div class="sheetnote">' + esc(tmMsg) + '</div>' : '') +
+    (tmMode === 'stamp' ? '<div class="tmrow" style="margin-top:10px"><button class="sbtn pri big" data-act="stampnext">Stamp next line</button><button class="sbtn" data-act="tmauto">' + (tmAuto ? 'Auto-scroll on' : 'Auto-scroll off') + '</button></div>' : '') + '</div></div>' +
+    '<div class="seg solo" style="margin:12px 0"><button data-act="tmmode" data-k="stamp" class="' + (tmMode === 'stamp' ? 'on' : '') + '">A \u00b7 Stamp by hand</button><button data-act="tmmode" data-k="snap" class="' + (tmMode === 'snap' ? 'on' : '') + '">B \u00b7 Snap to the beat</button></div>';
   if (tmMode === 'stamp') {
-    h += '<div class="tmbox"><h4>A \u00b7 STAMP BY HAND</h4><div class="tmrow"><button class="sbtn pri" data-act="stampnext">Stamp next line now</button></div><div class="sheetnote" style="text-align:left;padding:10px 0 0">Listen, and press when each line starts. It fills the next empty line, then you can fix any line with its triangle buttons or its own Stamp.</div></div>';
+    h += '<div class="tmbox"><h4>A \u00b7 STAMP BY HAND</h4><div class="sheetnote" style="text-align:left;padding:0">Listen, and press Stamp next line (at the top, or the Space bar on a keyboard) when each line starts. It fills the next empty line and moves the list. Fix any line with its triangle buttons or its own Stamp.</div></div>';
   } else {
     h += '<div class="tmbox"><h4>B \u00b7 SNAP TO THE BEAT</h4><div class="tmrow"><label>BPM</label><input type="number" data-n="bpm" value="' + (sg.bpm || '') + '" placeholder="120"><label>First beat (ms)</label><input type="number" data-n="beat0" value="' + (sg.beat0 || 0) + '" step="10"><button class="sbtn" data-act="beatnow">Set to now</button></div>' +
       '<div class="tmrow" style="margin-top:10px"><label>Snap to</label><select data-tm="sub">' + [['1', 'every beat'], ['0.5', 'every 2 beats'], ['2', 'half a beat'], ['4', 'quarter of a beat']].map(function (o) { return '<option value="' + o[0] + '"' + (+o[0] === tmSub ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select><button class="sbtn pri" data-act="snapsel">Snap selected</button><button class="sbtn" data-act="snapall">Snap all</button></div>' +
@@ -1765,9 +1776,11 @@ function timingP(sg, save) {
   }
   h += '<div class="tmbox"><h4>SELECTED LINES</h4><div class="tmrow">' + triBtns('sel') + '<button class="sbtn" data-act="selall">Select all</button><button class="sbtn" data-act="selnone">Clear</button><button class="sbtn" data-act="clrsel">Clear times</button></div>' +
     '<div class="lg2"><span>' + TRI('r', 0) + ' 10 ms</span><span>' + TRI('r', 1) + ' 100 ms</span><span>Left is earlier, right is later</span></div></div><div class="tmlist">';
+  var nxt = -1;
+  for (i = 0; i < nl; i++) if (nxt < 0 && typeof sg.lines[i].t !== 'number') nxt = i;
   for (i = 0; i < nl; i++) {
     var l = sg.lines[i];
-    h += '<div class="tmr" data-i="' + i + '"><input type="checkbox" data-tsel="' + i + '"' + (tmSel[i] ? ' checked' : '') + '><span class="n">' + (i + 1) + '</span><span class="tx">' + esc(l.jp || l.ro || l.en) + '</span><span class="tt' + (typeof l.t === 'number' ? '' : ' no') + '">' + fmtT(l.t) + '</span><span class="nud">' + triBtns('row', i) + '<button class="ib pri" data-act="stamp" data-i="' + i + '">Stamp</button></span></div>';
+    h += '<div class="tmr' + (i === nxt && tmMode === 'stamp' ? ' nx' : '') + '" data-i="' + i + '"><input type="checkbox" data-tsel="' + i + '"' + (tmSel[i] ? ' checked' : '') + '><span class="n">' + (i + 1) + '</span><span class="tx">' + esc(l.jp || l.ro || l.en) + '</span><span class="tt' + (typeof l.t === 'number' ? '' : ' no') + '">' + fmtT(l.t) + '</span><span class="nud">' + triBtns('row', i) + '<button class="ib pri" data-act="stamp" data-i="' + i + '">Stamp</button></span></div>';
   }
   if (!nl) h += '<div class="empty">No lyrics yet. Add lines on the Edit tab first.</div>';
   return h + '</div></div>';
@@ -1786,6 +1799,11 @@ function spotP() {
 
 /* ---------- events ---------- */
 document.addEventListener('scroll', function () { if (wpop) closeWord(); }, true);
+document.addEventListener('keydown', function (e) {
+  if (e.code !== 'Space' || !db || cp().p !== 'edit' || editTab !== 'timing' || tmMode !== 'stamp') return;
+  if (/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target && e.target.tagName) || '')) return;
+  var sb = document.querySelector('[data-act=stampnext]'); if (sb) { e.preventDefault(); sb.click(); }
+});
 (function () {
   /* the song panel follows the finger both ways; start at the left edge to open, anywhere outside the lyrics (panel, cover area, empty space) to close */
   var W = 378, g = null;
@@ -1870,10 +1888,12 @@ document.addEventListener('click', function (e) {
   if (act === 'spctl') { spot.ctl = k === '1'; spSave(); render(true); return; }
   if (act === 'spoff') { spot.off = Math.max(-5000, Math.min(5000, spot.off + (+k))); spSave(); render(true); return; }
   if (act === 'spfollow') { spFollow = true; var fs0 = song(); if (fs0 && spPos) { var fc = spLineAt(fs0, spNow()); if (fc >= 0) setCurLine(fc); } return; }
+  if (act === 'tmauto') { tmAuto = !tmAuto; var tb0 = document.querySelector('.tm'), tt0 = tb0 ? tb0.scrollTop : 0; render(true); tb0 = document.querySelector('.tm'); if (tb0) tb0.scrollTop = tt0; return; }
   if (act === 'tmmode') { tmMode = k === 'snap' ? 'snap' : 'stamp'; tmMsg = ''; render(true); return; }
   if (act === 'selall' || act === 'selnone') { var sa = fs(); if (sa) sa.lines.forEach(function (x, n) { tmSel[n] = act === 'selall'; }); render(true); return; }
   if (act === 'stampnext' || act === 'stamp' || act === 'nudge' || act === 'shift' || act === 'clrsel' || act === 'snapsel' || act === 'snapall' || act === 'beatnow') {
     var ts = fs(); if (!ts) return;
+    var tmBody = document.querySelector('.tm'), tmTop = tmBody ? tmBody.scrollTop : 0;
     var tn = spPos && spMatch(ts) ? spNow() : null, n0, done = true;
     tmMsg = '';
     if (act === 'stampnext') {
@@ -1895,7 +1915,10 @@ document.addEventListener('click', function (e) {
       else ts.lines.forEach(function (x, n) { if ((act === 'snapall' || tmSel[n]) && typeof x.t === 'number') x.t = Math.max(0, Math.round(Math.round((x.t - ts.beat0) / step) * step + ts.beat0)); });
     }
     if (done) { touch(ts); if (ts !== draft) save(); }
-    render(true); return;
+    render(true);
+    tmBody = document.querySelector('.tm');
+    if (tmBody) { if (act === 'stampnext' && done && tmAuto) tmScrollNext(); else tmBody.scrollTop = tmTop; }
+    return;
   }
   if (act === 'back') { popAnim(); return; }
   if (act === 'gear') { push({ p: 'set' }); return; }
