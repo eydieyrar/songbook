@@ -80,9 +80,9 @@ h1.lg{font-size:34px;font-weight:700;letter-spacing:-.4px;margin:4px 0 12px}
 .tmr .tt{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;background:var(--field);border-radius:8px;padding:6px 2px;font-size:13px}.tmr .tt.no{color:var(--mu);font-weight:500}
 .tmr .nud{display:flex;gap:5px}.ib{border:0;background:var(--field);border-radius:999px;min-width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-size:12.5px;font-weight:600}.ib svg{fill:currentColor}.ib.pri{background:var(--ac);color:#fff}
 @media (max-width:700px){.spill{left:14px;transform:none;max-width:calc(100% - 150px);font-size:12px;gap:8px;padding:6px 6px 6px 12px}.spill .t{display:none}}
-.cover .pl{margin-top:16px}.cover .plsl{width:100%;accent-color:#fff;height:4px;margin:0}
-.cover .plt{display:flex;justify-content:space-between;font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:4px}
-.cover .plbtn{display:flex;margin:12px auto 0;width:58px;height:58px;border-radius:50%;background:#fff;border:0;align-items:center;justify-content:center;padding:0}.plbtn svg{width:24px;height:24px;fill:#000}
+.pl{display:none}.pl .plsl{width:100%;accent-color:#fff;height:4px;margin:0;display:block}
+.pl .plt{display:flex;justify-content:space-between;font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:4px}
+.pl .plbtn{display:flex;margin:8px auto 0;width:58px;height:58px;border-radius:50%;background:#fff;border:0;align-items:center;justify-content:center;padding:0}.plbtn svg{width:24px;height:24px;fill:#000}
 .ksheet .tmcirc{position:absolute;left:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--field);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0}.ksheet .tmcirc.on{background:var(--ac);color:#fff}
 .rd.tmr .spill{display:none}
 .rd.tmr .al{filter:none;opacity:.5;transform:none}.rd.tmr .al.nx{opacity:1;box-shadow:inset 4px 0 0 var(--ac);background:rgba(250,45,72,.12);border-radius:0 12px 12px 0;padding-left:12px;margin-left:-12px}.rd.tmr .al.tsel{outline:2px solid rgba(255,255,255,.45);outline-offset:-2px;opacity:.9}
@@ -249,6 +249,7 @@ input.bad{color:#ff3b30}
     .rd .navt{visibility:hidden}
     .cover{display:block;position:absolute;left:44px;top:calc(var(--sat) + 112px);width:260px;z-index:4}
     .spill{left:174px;bottom:auto;top:calc(var(--sat) + 64px);transform:translateX(-50%);max-width:300px}
+    .pl{display:block;position:absolute;left:44px;width:260px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:4}
     .rd.tmr .spill{display:flex}
     .cover .art{width:260px;height:260px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:112px}
     .cover .ct{font-size:21px;font-weight:700;margin-top:20px}
@@ -264,6 +265,7 @@ input.bad{color:#ff3b30}
     .al .jp{font-size:calc(38px*var(--k,1))}.al .ro{font-size:calc(15px*var(--k,1))}.al .en{font-size:calc(18px*var(--k,1))}
     .cover{width:300px}.cover .art{width:300px;height:300px;font-size:130px}
     .spill{left:194px}
+    .pl{width:300px}
   }
 }
 .fcol{display:contents}
@@ -326,8 +328,9 @@ input,textarea,select{-webkit-user-select:text!important;user-select:text!import
 <script>
 (function () {
 'use strict';
-var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.6';
+var LSKEY = 'songbook.v1', SYNCKEY = 'songbook.sync', VER = '1.20.7';
 var CHANGES = [
+  { v: '1.20.7', d: '8 Dec 2026', t: 'Player pinned to the bottom', s: 'In landscape the slider and play button sit together at the bottom of the left column, apart from the song info.', n: ['The slider and play/pause button are one tight group, with the play button on the same bottom edge as the Timing card and the note and eye buttons', 'The title, artist, album and date stay under the cover, above the player'] },
   { v: '1.20.6', d: '8 Dec 2026', t: 'Timing card tidy-up', s: 'The note and eye buttons stay put in Timing mode, and the card has Clear, Stamp and Done in one centred row.', n: ['The note and eye buttons no longer move up in Timing mode; the card sits on the same bottom edge', 'Clear is back, on the left of Stamp, the same size as Done so Stamp stays centred', 'The running song time is removed from the card (the player shows it)'] },
   { v: '1.20.5', d: '8 Dec 2026', t: 'New Timing button icon', s: 'The Timing mode circle now shows lines of text with a clock.', n: ['Icon changed from a metronome to lines with a clock'] },
   { v: '1.20.4', d: '8 Dec 2026', t: 'Simpler Timing island', s: 'The Timing mode bar has fewer buttons, all centred.', n: ['One Stamp button: it stamps the next line, or the line you tapped; the separate Stamp here and Clear buttons are gone', 'The Timing mode title sits faintly above the buttons, centred, with the song time', 'The line number and time label is gone, since the time is already on each line'] },
@@ -1238,7 +1241,7 @@ function readerP(p) {
     '<i class="blob" style="width:520px;height:520px;color:hsl(' + h1 + ',85%,58%);left:-160px;top:-120px"></i>' +
     '<i class="blob" style="width:600px;height:600px;color:hsl(' + h2 + ',75%,55%);right:-200px;bottom:-160px"></i>' +
     navBar(backBtn(), esc(name), '<button class="pill round glass" data-act="edit" data-id="' + s.id + '" aria-label="Edit">' + PEN + '</button>') +
-    '<div class="cover">' + covH(s, true) + '<div class="ct">' + esc(name) + '</div><div class="ca">' + esc(s.artist) + (s.artist && s.artistRo ? ' · ' : '') + esc(s.artistRo) + '</div>' + (s.album || s.released ? '<div class="ca">' + esc(s.album) + (s.album && s.released ? ' · ' : '') + esc(dateShow(s.released)) + '</div>' : '') + plHTML(s) + '</div><div class="ly" id="sc">';
+    '<div class="cover">' + covH(s, true) + '<div class="ct">' + esc(name) + '</div><div class="ca">' + esc(s.artist) + (s.artist && s.artistRo ? ' · ' : '') + esc(s.artistRo) + '</div>' + (s.album || s.released ? '<div class="ca">' + esc(s.album) + (s.album && s.released ? ' · ' : '') + esc(dateShow(s.released)) + '</div>' : '') + '</div>' + plHTML(s) + '<div class="ly" id="sc">';
   s.lines.forEach(function (l, i) {
     var chip = tmR ? '<span class="tcp">' + tcText(l, i, nxt) + '</span>' : '';
     h += '<div class="al' + (i === curLine ? ' act' : '') + (tmR && i === nxt ? ' nx' : '') + (tmR && i === tmRSel ? ' tsel' : '') + '" data-act="line" data-i="' + i + '">' +
